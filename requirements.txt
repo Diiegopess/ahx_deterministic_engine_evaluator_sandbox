@@ -1,0 +1,1 @@
+# Este prototipo funciona 100% con la librería estándar de Python 3.10+.

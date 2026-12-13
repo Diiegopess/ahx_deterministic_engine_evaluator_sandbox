@@ -1,0 +1,37 @@
+# Byte-compiled / cache / entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.pem
+*.key
+
+# Archivos de configuración de organizaciones / entradas locales (mantener estructura)
+conf_input/**
+!conf_input/**/INFO.md
+!conf_input/fortinet/fortigate/.gitkeep
+
+# Salidas generadas por el motor (mantener carpeta)
+outputs/**
+!outputs/INFO.md
+!outputs/.gitkeep
+
+
+# Archivos auxiliares / temporales locales
+estructura_proyecto.txt
+*.log
+.DS_Store
+Thumbs.db

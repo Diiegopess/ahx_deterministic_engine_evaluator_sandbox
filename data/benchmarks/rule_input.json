@@ -1,0 +1,36 @@
+{
+  "id": "CIS-FGT-1.2",
+  "title": "1.2 Ensure intra-zone traffic is not always allowed",
+  "severity": "MEDIUM",
+  "category": "Network Settings",
+  "scope": "VDOM",
+  "min_version": "6.4.0",
+  "entity": "system/zone",
+  "fields": ["name", "intrazone"],
+  "quantifier": "all",
+  "logic": "AND",
+  "checks": [
+    { "field": "intrazone", "operator": "equals", "value": "deny" }
+  ],
+  "requirement": "El parámetro 'intrazone' de cada zona de red debe estar explícitamente en 'deny'.",
+  "rationale": "Permitir tráfico intrazona por defecto facilita el movimiento lateral entre hosts o subredes agrupadas en la misma zona sin pasar por políticas explícitas de inspección o control.",
+  "remediation": "config system zone\n  edit \"<zone_name>\"\n    set intrazone deny\n  next\nend",
+  "output_template": {
+    "passed": {
+      "finding": "En '{scope}', el control cumple ({passed_count}/{evaluated_count} zonas con 'intrazone deny', 100%).",
+      "evidence": "Todas las zonas configuradas en '{scope}' tienen 'intrazone deny'."
+    },
+    "partial": {
+      "finding": "En '{scope}', cumplimiento parcial: {passed_count}/{evaluated_count} zonas cumplen ({compliance_score}%).",
+      "evidence": "Zonas sin 'intrazone deny' ({failed_count}):\n\n{failed_items_summary}"
+    },
+    "failed": {
+      "finding": "En '{scope}', el control no cumple (0/{evaluated_count} zonas con 'intrazone deny', 0%).",
+      "evidence": "Ninguna zona cumple el criterio:\n\n{failed_items_summary}"
+    },
+    "not_applicable": {
+      "finding": "En '{scope}', el control no aplica (no hay zonas configuradas).",
+      "evidence": "No se encontraron zonas de red para evaluar en este scope."
+    }
+  }
+}
